@@ -1,0 +1,214 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SalesOS</title><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'><rect width='10' height='10' rx='2' fill='%23e11d2e'/></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--r:#e11d2e;--r2:#b3121f;--k:#0a0a0a;--k2:#1b1b1d;--bg:#f6f6f7;--l:#e6e6e8;--t:#18181b;--m:#71717a}
+*{box-sizing:border-box}body{margin:0;font-family:Sora,system-ui,sans-serif;background:var(--bg);color:var(--t);font-size:14px}
+button,input,select,textarea{font:inherit}a{color:var(--r)}
+#app{display:flex;min-height:100vh}
+aside{width:230px;background:var(--k);color:#fff;padding:22px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:6px}
+.logo{font-weight:700;font-size:24px;padding:0 10px 22px}.logo b{color:var(--r)}
+.nav{background:none;border:0;color:#bbb;text-align:left;padding:11px 12px;border-radius:10px;cursor:pointer;transition:.2s}
+.nav:hover{background:var(--k2);color:#fff}.nav.on{background:var(--r);color:#fff}
+.me{margin-top:auto;font-size:12px;color:#999;padding:10px}
+main{flex:1;padding:28px 32px;max-width:1200px}
+h1{font-size:24px;margin:0 0 20px}h3{margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:22px}
+.card{background:#fff;border:1px solid var(--l);border-radius:14px;padding:18px;transition:.2s}
+.stat{border-top:4px solid var(--k)}.stat.red{border-color:var(--r)}.stat .n{font-size:34px;font-weight:700}.stat .s{color:var(--m)}
+.btn{background:var(--r);color:#fff;border:0;border-radius:10px;padding:10px 16px;cursor:pointer;transition:.2s;font-weight:600}
+.btn:hover{background:var(--r2);transform:translateY(-1px)}.btn.k{background:var(--k)}.btn.k:hover{background:#333}.btn.o{background:#fff;color:var(--t);border:1px solid var(--l)}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--l);border-radius:10px;background:#fff;transition:.2s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--r);box-shadow:0 0 0 3px #e11d2e22}
+label{font-size:12px;color:var(--m);display:block;margin:10px 0 4px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--l)}
+th{background:var(--k);color:#fff;text-align:left;padding:11px 12px;font-weight:600;font-size:12px}
+td{padding:11px 12px;border-bottom:1px solid var(--l)}tr.row{cursor:pointer;transition:.15s}tr.row:hover{background:#fff1f2}
+.tag{display:inline-block;padding:3px 10px;border-radius:99px;font-size:11px;background:var(--l)}.tag.p{background:#dcfce7;color:#166534}.tag.u{background:#fee2e2;color:var(--r2)}.tag.o{background:var(--k);color:#fff}
+.bar{display:flex;gap:10px;margin-bottom:16px}.bar input{max-width:320px}.bar select{max-width:230px}
+#modal{position:fixed;inset:0;background:#000a;display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:30px 12px;z-index:50}
+#modal.on{display:flex}.mbox{background:#fff;border-radius:16px;width:760px;max-width:100%;padding:24px;animation:pop .22s ease}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.chk{display:inline-flex;gap:6px;align-items:center;margin:4px 12px 4px 0;font-size:13px;color:var(--t)}.chk input{width:auto}
+#toasts{position:fixed;right:16px;top:16px;z-index:99;display:flex;flex-direction:column;gap:10px}
+.toast{background:var(--k);color:#fff;border-left:5px solid var(--r);padding:12px 14px;border-radius:10px;width:300px;animation:pop .3s}
+.toast button{margin-top:8px;background:var(--r);border:0;color:#fff;border-radius:8px;padding:5px 10px;cursor:pointer}
+.auth{margin:auto;width:380px;max-width:92%;background:#fff;border-radius:18px;padding:30px;border-top:6px solid var(--r)}
+.hide{display:none!important}.log{border-left:3px solid var(--r);padding:4px 10px;margin:8px 0;background:var(--bg);border-radius:0 8px 8px 0}
+.empty{text-align:center;color:var(--m);padding:40px}
+.seg{height:10px;background:var(--l);border-radius:9px;overflow:hidden;margin:4px 0 12px}.seg i{display:block;height:100%;background:var(--r);transition:.6s}
+@media(max-width:760px){aside{position:fixed;bottom:0;top:auto;width:100%;height:auto;flex-direction:row;z-index:20;padding:6px}.logo,.me{display:none}.nav{flex:1;text-align:center;padding:10px 4px;font-size:12px}main{padding:18px 14px 80px}.f2{grid-template-columns:1fr}table{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body{background:#f3f3f5}aside{background:linear-gradient(180deg,#0a0a0a 55%,#2a060b);width:250px}
+.nav{display:flex;gap:10px;align-items:center}.nav.on{box-shadow:0 6px 18px #e11d2e66}
+.av{width:40px;height:40px;border-radius:50%;background:var(--r);object-fit:cover;display:inline-flex;align-items:center;justify-content:center;font-weight:700;color:#fff;flex:none}
+.who{display:flex;gap:10px;align-items:center;padding:12px 10px;margin-top:auto;border-top:1px solid #333;font-size:13px}.who small{color:#999;display:block}
+.card{border-radius:18px;box-shadow:0 4px 18px #0000000a}.card:hover{box-shadow:0 10px 30px #00000017}
+.stat{border:0}.stat.red{background:linear-gradient(135deg,#e11d2e,#8f0c17);color:#fff}.stat.red .s{color:#ffd9dc}.stat{background:#fff}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:10px}
+.tabs{display:flex;gap:6px;border-bottom:2px solid var(--l);margin:16px 0}.tabs button{background:none;border:0;padding:10px 16px;cursor:pointer;font-weight:600;color:var(--m);border-bottom:3px solid transparent;margin-bottom:-2px}.tabs button.on{color:var(--r);border-color:var(--r)}
+.mbox{width:940px}.big{background:#fafafa;border:1px solid var(--l);border-radius:16px;padding:22px}.big textarea{font-size:15px}
+.split{display:flex;min-height:100vh}.brand{flex:1;background:radial-gradient(circle at 20% 20%,#6b0b15,#0a0a0a 65%);color:#fff;padding:60px;display:flex;flex-direction:column;justify-content:center}.brand h2{font-size:44px;line-height:1.1;margin:10px 0}.brand p{color:#bbb}
+.pane{flex:1;display:flex;background:#fff}.pane .auth{border-top:0;box-shadow:none}
+.pill{display:inline-block;background:var(--k);color:#fff;border-radius:99px;padding:4px 12px;font-size:12px}
+.iv{background:#fff;padding:26px;color:#111;font-family:Arial,sans-serif;font-size:13px;border:1px solid var(--l);border-radius:10px}.iv .ih{border-bottom:5px solid #e11d2e;padding-bottom:12px;display:flex;justify-content:space-between}.iv h1{margin:0;font-size:24px}.iv h1 b{color:#e11d2e}.iv .ia{text-align:right;font-size:11px;line-height:1.6}.iv .ib{background:#0a0a0a;height:6px;margin-top:3px}.iv .ic{display:flex;justify-content:space-between;margin:12px 0}.iv table{margin-top:12px;border-radius:0}.iv .r{text-align:right}.iv .ft{display:flex;justify-content:space-between;align-items:flex-end;margin-top:24px}
+@media(max-width:760px){.brand{display:none}aside .who{display:none}}
+.dw{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.cal b{text-align:center;color:var(--m);font-size:12px;font-weight:600}
+.cd{aspect-ratio:1;border:1px solid var(--l);border-radius:12px;background:#fff;cursor:pointer;position:relative;font-weight:600;transition:.15s;padding:0}.cd:hover{border-color:var(--r)}.cd.on{background:var(--r);color:#fff;border-color:var(--r)}.cd.td{box-shadow:inset 0 0 0 2px var(--k)}.cd i{position:absolute;bottom:6px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--r)}.cd.on i{background:#fff}.cd.x{visibility:hidden}
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:16px}.mini .card{padding:14px}.mini .n{font-size:28px;font-weight:700}.mini small{color:var(--m)}
+</style></head><body>
+<div id="toasts"></div><div id="modal"></div><div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+// ====== EDIT THESE: Evonix letterhead details (shown on every invoice) ======
+const CO={name:'Evonix Technologies Pvt Ltd',tag:'Digital Marketing & IT Services',addr:'[Registered office address, City, State, PIN]',gst:'GSTIN: [your 15-digit GSTIN]',cin:'CIN: [your CIN]',phone:'+91 [phone]',email:'[info@yourdomain]',web:'[www.yourdomain]',bank:'Bank: [name] | A/C: [number] | IFSC: [code]'};
+// ============================================================================
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CALL=['Call done','Not picked','Interested','Not interested'];
+const STAGE=['Follow-up needed','Call done - meeting fixed','Call done - yet to fix meet','Meet done','Deal done','Deal closed'];
+const REQ=['SMM','Ads','Website','SEO','Other'];
+const LEADS=[[0,'At the time'],[15,'15 min before'],[30,'30 min before'],[60,'1 hour before'],[180,'3 hours before'],[1440,'1 day before']];
+const fd=d=>d?new Date(d).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}):'—';
+const tl=d=>{if(!d)return'';const x=new Date(d);x.setMinutes(x.getMinutes()-x.getTimezoneOffset());return x.toISOString().slice(0,16)};
+const mx=()=>{const x=new Date();x.setMonth(x.getMonth()+6);return tl(x)};
+const opts=(a,v)=>a.map(x=>`<option ${x==v?'selected':''}>${esc(x)}</option>`).join('');
+const leadOpts=v=>LEADS.map(([m,t])=>`<option value="${m}" ${m==v?'selected':''}>${t}</option>`).join('');
+let sb,S={u:null,name:'',P:[],view:'dash',q:'',f:'',sig:null};
+if(!window.CFG||!CFG.url){$('#root').innerHTML='<div class="auth"><h3>SalesOS is not connected yet</h3><p>Add SUPABASE_URL and SUPABASE_ANON_KEY in Vercel environment variables, then redeploy.</p></div>'}
+else{sb=supabase.createClient(CFG.url,CFG.key);boot()}
+async function boot(){const{data}=await sb.auth.getSession();data.session?start(data.session.user):authUI()}
+function list(){const q=S.q.toLowerCase(),rows=S.P.filter(p=>(!S.f||p.stage==S.f)&&(`${p.client_name} ${p.company} ${p.mobile} ${p.email}`).toLowerCase().includes(q));
+$('#main').innerHTML=`<h1>My Prospects</h1><div class="bar"><input id="sq" placeholder="Search name, company, phone…" value="${esc(S.q)}" oninput="S.q=this.value;rl()"><select onchange="S.f=this.value;rl()"><option value="">All stages</option>${opts(STAGE,S.f)}</select><button class="btn" style="margin-left:auto" onclick="pm()">+ Add prospect</button></div><div id="tb"></div>`;rl()}
+function rl(){const q=S.q.toLowerCase(),rows=S.P.filter(p=>(!S.f||p.stage==S.f)&&(`${p.client_name} ${p.company} ${p.mobile} ${p.email}`).toLowerCase().includes(q));
+$('#tb').innerHTML=rows.length?`<div style="overflow:auto"><table><tr><th>Added</th><th>Client</th><th>Company</th><th>Call</th><th>Stage</th><th>Meeting</th><th>Follow-up</th><th>Needs</th><th>Pay</th></tr>${rows.map(p=>`<tr class="row" onclick="pm('${p.id}')"><td>${p.added_on||''}</td><td><b>${esc(p.client_name)}</b><br><small>${esc(p.mobile)}</small></td><td>${esc(p.company)}</td><td><span class="tag">${esc(p.call_status||'—')}</span></td><td><span class="tag o">${esc(p.stage||'—')}</span></td><td>${fd(p.meeting_date)}</td><td>${fd(p.followup_date)}</td><td>${esc((p.requirements||[]).join(', '))}</td><td><span class="tag ${p.paid?'p':'u'}">${p.paid?'Paid':'Unpaid'}</span></td></tr>`).join('')}</table></div>`:'<div class="empty card">No prospects yet. Click “Add prospect” to start.</div>'}
+function modal(h){$('#modal').innerHTML=`<div class="mbox">${h}</div>`;$('#modal').classList.add('on')}
+function closeM(){$('#modal').classList.remove('on')}$('#modal').addEventListener('mousedown',e=>{if(e.target.id=='modal')closeM()});
+async function delp(id){if(!confirm('Delete this prospect and its history?'))return;await sb.from('prospects').delete().eq('id',id);closeM();await load();go(S.view)}
+// ---- reminders ----
+function check(){const done=JSON.parse(localStorage.getItem('sos_done')||'{}'),now=Date.now();
+S.P.forEach(p=>[['Meeting','meeting_date','meeting_lead'],['Follow-up','followup_date','followup_lead']].forEach(([k,d,l])=>{if(!p[d])return;const t=new Date(p[d]).getTime(),key=p.id+d+p[d];
+if(now>=t-(p[l]||0)*6e4&&now<t+864e5&&!done[key]&&!document.getElementById('t'+key.replace(/\W/g,''))){const m=`${k} with ${p.client_name} (${p.company}) — ${fd(p[d])}`;toast(k+' reminder',m,key);
+if('Notification'in window&&Notification.permission=='granted')new Notification('SalesOS: '+k,{body:m})}}))}
+function toast(t,m,key){const e=document.createElement('div');e.className='toast';if(key)e.id='t'+key.replace(/\W/g,'');e.innerHTML=`<b>${esc(t)}</b><div>${esc(m)}</div>${key?'<button>Dismiss</button>':''}`;
+const rm=()=>{if(key){const d=JSON.parse(localStorage.getItem('sos_done')||'{}');d[key]=1;localStorage.setItem('sos_done',JSON.stringify(d))}e.remove()};
+if(key)e.querySelector('button').onclick=rm;else setTimeout(()=>e.remove(),3500);$('#toasts').append(e)}
+// ---- all companies ----
+// ---- invoice ----
+let INV={};
+const calc=()=>{const s=INV.items.reduce((a,x)=>a+x.q*x.r,0),g=INV.gst=='GST'?s*INV.rate/100:0;return{s,g,t:s+g}},inr=n=>'₹'+n.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const ADMIN='jjatan220@gmail.com';
+const av=(p,s=40)=>p?.photo?`<img class="av" style="width:${s}px;height:${s}px" src="${p.photo}">`:`<span class="av" style="width:${s}px;height:${s}px">${esc((p?.name||'?')[0]).toUpperCase()}</span>`;
+async function authUI(mode='signup'){const su=mode=='signup',ad=mode=='admin';
+$('#root').innerHTML=`<div class="split"><div class="brand"><div class="logo" style="padding:0;font-size:34px">Sales<b>OS</b></div><h2>Every prospect.<br>One pipeline.</h2><p>The sales CRM of Evonix Technologies</p></div><div class="pane"><form class="auth" onsubmit="doAuth(event,'${mode}')">
+<h3 style="font-size:22px">${su?'Create your account':ad?'Admin sign in':'Welcome back'}</h3>
+${su?'<label>Full name *</label><input name="name" required><label>Employee ID *</label><input name="emp" required placeholder="e.g. EVX-014"><label>Reporting manager</label><select name="mgr"><option value="">Loading…</option></select>':''}
+<label>Email</label><input name="email" type="email" required ${ad?`readonly value="${ADMIN}"`:''}><label>Password</label><input name="pw" type="password" minlength="6" required>
+<p id="aerr" style="color:var(--r2);min-height:18px"></p><button class="btn" style="width:100%">${su?'Create account':ad?'Admin sign in':'Sign in'}</button>
+${ad?'<button type="button" class="btn o" style="width:100%;margin-top:8px" onclick="adminSu(this.form)">First time? Create admin account</button>':''}
+<p style="text-align:center;line-height:2">${su?'<a href="#" onclick="authUI(\'signin\');return false">Already have an account? Sign in</a>':'<a href="#" onclick="authUI(\'signup\');return false">New employee? Create account</a>'}<br>${ad?'<a href="#" onclick="authUI(\'signin\');return false">Employee login</a>':'<a href="#" onclick="authUI(\'admin\');return false">Admin login</a>'}</p></form></div></div>`;
+if(su){const{data}=await sb.rpc('list_managers');const s=$('[name=mgr]');if(s)s.innerHTML='<option value="">Not assigned yet</option>'+(data||[]).map(m=>`<option value="${m.id}">${esc(m.name)} (${esc(m.emp_id)})</option>`).join('')}}
+async function adminSu(f){const pw=f.pw.value;if(pw.length<6)return $('#aerr').textContent='Enter a password (6+ characters) first.';const r=await sb.auth.signUp({email:ADMIN,password:pw,options:{data:{name:'Admin',emp_id:'ADMIN'}}});fin(r)}
+function fin(r){if(r.error)return $('#aerr').textContent=r.error.message;if(r.data.session)start(r.data.user);else $('#aerr').textContent='Check your email to confirm, then sign in.'}
+async function doAuth(e,mode){e.preventDefault();const f=new FormData(e.target),em=f.get('email').trim().toLowerCase(),isA=em==ADMIN,er=t=>$('#aerr').textContent=t;
+if(mode=='admin'&&!isA)return er('Only the admin account can use this page.');if(mode!='admin'&&isA)return er('Admin must use the Admin login page.');
+fin(mode=='signup'?await sb.auth.signUp({email:em,password:f.get('pw'),options:{data:{name:f.get('name').trim(),emp_id:f.get('emp').trim(),manager_id:f.get('mgr')||''}}}):await sb.auth.signInWithPassword({email:em,password:f.get('pw')}))}
+async function start(u){S.u=u;const r=await sb.from('profiles').select('*').eq('id',u.id).single();S.me=r.data||{id:u.id,name:u.user_metadata?.name||u.email.split('@')[0],email:u.email,role:'employee'};S.name=S.me.name;S.admin=S.me.role=='admin';
+$('#root').innerHTML=`<div id="app"><aside><div class="logo">Sales<b>OS</b></div><button class="nav" data-v="dash" onclick="go('dash')">▦ Dashboard</button><button class="nav" data-v="list" onclick="go('list')">☰ My Prospects</button><button class="nav" data-v="day" onclick="go('day')">▤ Daily Activity</button><button class="nav" data-v="all" onclick="go('all')">⌕ All Companies</button>${S.admin?'<button class="nav" data-v="team" onclick="go(\'team\')">♟ Team (admin)</button>':''}<button class="nav" data-v="me" onclick="go('me')">⚙ Profile & Settings</button><button class="nav" onclick="sb.auth.signOut().then(()=>location.reload())">⏻ Log out</button>
+<div class="who" id="who"></div></aside><main id="main"></main></div>`;whoR();
+if('Notification'in window&&Notification.permission==='default')Notification.requestPermission();await load();go('dash');setInterval(check,30000)}
+const whoR=()=>$('#who').innerHTML=`${av(S.me)}<div>${esc(S.me.name)}<small>${S.admin?'Admin':esc(S.me.emp_id||'')}</small></div>`;
+async function load(){const[a,b]=await Promise.all([sb.from('prospects').select('*').order('created_at',{ascending:false}),sb.from('activity').select('*').order('created_at',{ascending:false}).limit(12)]);if(a.error)toast('Error',a.error.message);
+S.ALL=a.data||[];S.P=S.ALL.filter(p=>p.owner==S.u.id);S.A=b.data||[];check()}
+const logAct=(t,k,pid)=>sb.from('activity').insert({text:t,owner_name:S.me.name,kind:k||null,prospect_id:pid||null});
+function go(v){S.view=v;document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('on',b.dataset.v==v));({dash,list,all,team,me,day:daily})[v]()}
+function dash(){const P=S.P,now=new Date(),paid=P.filter(p=>p.paid).length,mt=P.filter(p=>p.meeting_date&&new Date(p.meeting_date)>=now);
+const up=P.flatMap(p=>[['Meeting',p.meeting_date],['Follow-up',p.followup_date]].filter(x=>x[1]&&new Date(x[1])>=now).map(x=>({p,k:x[0],d:x[1]}))).sort((a,b)=>new Date(a.d)-new Date(b.d)).slice(0,8);
+$('#main').innerHTML=`<div class="top"><div><h1 style="margin:0">Hello, ${esc(S.me.name.split(' ')[0])} 👋</h1><small style="color:var(--m)">${now.toLocaleDateString('en-IN',{dateStyle:'full'})}</small></div><button class="btn" onclick="pm()">+ Add prospect</button></div>
+<div class="grid"><div class="card stat"><div class="s">Total prospects</div><div class="n">${P.length}</div></div><div class="card stat red"><div class="s">Paid</div><div class="n">${paid}</div></div><div class="card stat"><div class="s">Unpaid</div><div class="n">${P.length-paid}</div></div><div class="card stat red"><div class="s">Upcoming meetings</div><div class="n">${mt.length}</div></div></div>
+<div class="f2" style="gap:14px;align-items:start"><div class="card"><h3>Pipeline</h3>${STAGE.map(s=>{const c=P.filter(p=>p.stage==s).length;return`<div style="display:flex;justify-content:space-between"><span>${s}</span><b>${c}</b></div><div class="seg"><i style="width:${P.length?c/P.length*100:0}%"></i></div>`}).join('')}</div>
+<div class="card"><h3>Coming up</h3>${up.map(x=>`<div class="log" style="cursor:pointer" onclick="pm('${x.p.id}')"><b>${x.k}</b> · ${esc(x.p.company)}<br><small>${fd(x.d)}</small></div>`).join('')||'<div class="empty">Nothing scheduled.</div>'}</div></div>
+<div class="card" style="margin-top:14px"><h3>Recent activity ${S.admin?'<span class="pill">whole team</span>':''}</h3>${S.A.map(a=>`<div class="log"><b>${esc(a.owner_name)}</b> ${esc(a.text)}<br><small>${fd(a.created_at)}</small></div>`).join('')||'<div class="empty">Activity will show up here.</div>'}</div>`}
+async function pm(id,t='d'){const p=S.P.find(x=>x.id==id)||{},mn=tl(new Date()),m6=mx(),dl=p.deal||{};let ups=[];
+if(id){const r=await sb.from('updates').select('*').eq('prospect_id',id).order('created_at',{ascending:false});ups=r.data||[]}
+modal(`<div class="top"><div><h3 style="margin:0;font-size:20px">${id?esc(p.company):'New prospect'}</h3>${id?`<small>${esc(p.client_name)} · added ${p.added_on||''}</small>`:''}</div><button class="btn o" onclick="closeM()">Close</button></div>
+${id?'<div class="tabs"><button data-t="d" onclick="tb(\'d\')">Details</button><button data-t="u" onclick="tb(\'u\')">Updates</button><button data-t="v" onclick="tb(\'v\')">Deal &amp; Invoice</button></div>':''}
+<div class="pane2" data-t="d"><form onsubmit="savep(event,'${id||''}')"><div class="f2"><div><label>Client name *</label><input name="client_name" required value="${esc(p.client_name)}"></div><div><label>Company name *</label><input name="company" required value="${esc(p.company)}"></div>
+<div><label>Mobile</label><input name="mobile" value="${esc(p.mobile)}"></div><div><label>Email</label><input name="email" type="email" value="${esc(p.email)}"></div><div><label>Location</label><input name="location" value="${esc(p.location)}"></div><div><label>Website</label><input name="website" value="${esc(p.website)}"></div>
+<div><label>Call status</label><select name="call_status"><option value="">—</option>${opts(CALL,p.call_status)}</select></div><div><label>Stage</label><select name="stage"><option value="">—</option>${opts(STAGE,p.stage)}</select></div>
+<div><label>Meeting date & time (up to 6 months)</label><input type="datetime-local" name="meeting_date" min="${mn}" max="${m6}" value="${tl(p.meeting_date)}"></div><div><label>Remind me</label><select name="meeting_lead">${leadOpts(p.meeting_lead??30)}</select></div>
+<div><label>Follow-up date & time (up to 6 months)</label><input type="datetime-local" name="followup_date" min="${mn}" max="${m6}" value="${tl(p.followup_date)}"></div><div><label>Remind me</label><select name="followup_lead">${leadOpts(p.followup_lead??30)}</select></div></div>
+<label>Requirement</label>${REQ.map(r=>`<label class="chk"><input type="checkbox" name="req" value="${r}" ${(p.requirements||[]).includes(r)?'checked':''}>${r}</label>`).join('')}
+<label>Note</label><textarea name="note" rows="2">${esc(p.note)}</textarea><div style="margin-top:14px;display:flex;gap:8px"><button class="btn">Save prospect</button>${id?`<button type="button" class="btn o" onclick="delp('${id}')">Delete</button>`:''}</div></form></div>
+${id?`<div class="pane2" data-t="u"><div style="display:flex;gap:8px"><input id="un" placeholder="Describe what happened…"><button class="btn k" onclick="addu('${id}')">Add update</button></div>${ups.map(u=>`<div class="log">${esc(u.text)}<br><small>${fd(u.created_at)}</small></div>`).join('')||'<div class="empty">No updates yet.</div>'}</div>
+<div class="pane2" data-t="v"><div class="big"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><h3 style="font-size:18px;margin:0">Deal for ${esc(p.company)}</h3><span><span class="tag ${p.paid?'p':'u'}">${p.paid?'Paid':'Unpaid'}</span> <span class="tag ${dl.invoice_no?'o':''}">${dl.invoice_no?esc(dl.doc_type||'Invoice')+' '+esc(dl.invoice_no)+' · '+inr(dl.invoice_total||0):'Quotation / invoice not generated'}</span></span></div>
+<div class="f2"><div><label>Deal amount (₹)</label><input id="da" type="number" value="${dl.amount||''}"></div><div><label>Payment status</label><select id="dp"><option ${p.paid?'':'selected'}>Unpaid</option><option ${p.paid?'selected':''}>Paid</option></select></div></div>
+<label>Deal details (services, scope, terms)</label><textarea id="dd" rows="8" placeholder="e.g. SEO + Website, 6 months, 50% advance…">${esc(dl.details)}</textarea>
+<div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><button class="btn" onclick="saveDeal('${id}')">Save deal</button><button class="btn k" onclick="invUI('${id}')">Generate quotation / invoice</button></div></div></div>`:''}`);tb(t)}
+function tb(t){document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t==t));document.querySelectorAll('.pane2').forEach(d=>d.classList.toggle('hide',d.dataset.t!=t))}
+async function savep(e,id){e.preventDefault();const f=new FormData(e.target),g=k=>f.get(k)||null;
+const row={client_name:g('client_name'),company:g('company'),mobile:g('mobile'),email:g('email'),location:g('location'),website:g('website'),call_status:g('call_status'),stage:g('stage'),note:g('note'),requirements:f.getAll('req'),meeting_date:f.get('meeting_date')?new Date(f.get('meeting_date')).toISOString():null,followup_date:f.get('followup_date')?new Date(f.get('followup_date')).toISOString():null,meeting_lead:+f.get('meeting_lead'),followup_lead:+f.get('followup_lead')};
+const old=S.P.find(x=>x.id==id)||{};const r=id?await sb.from('prospects').update(row).eq('id',id):await sb.from('prospects').insert({...row,owner_name:S.name}).select('id').single();
+if(r.error)return toast('Could not save',r.error.message);const pid=id||r.data?.id,ev=[];if(!id)ev.push(['added','added prospect '+row.company]);
+if(row.call_status=='Call done'&&old.call_status!='Call done')ev.push(['call_done','call done with '+row.company]);if(row.stage=='Meet done'&&old.stage!='Meet done')ev.push(['meeting_done','meeting done with '+row.company]);
+if(DEAL.includes(row.stage)&&!DEAL.includes(old.stage))ev.push(['deal_closed','deal closed with '+row.company]);if(id&&!ev.length)ev.push(['update','updated '+row.company+(row.stage?' → '+row.stage:'')]);await Promise.all(ev.map(([k,t])=>logAct(t,k,pid)));closeM();await load();go(S.view);toast('Saved','Prospect saved.')}
+async function addu(id){const t=$('#un').value.trim();if(!t)return;await sb.from('updates').insert({prospect_id:id,text:t});logAct('added an update on '+S.P.find(x=>x.id==id).company,'update',id);await load();pm(id,'u')}
+async function saveDeal(id){const p=S.P.find(x=>x.id==id),v=$('#dp').value=='Paid',r=await sb.from('prospects').update({paid:v,deal:{...(p.deal||{}),details:$('#dd').value,amount:+$('#da').value||0},stage:v?'Deal closed':p.stage}).eq('id',id);
+if(r.error)return toast('Error',r.error.message);if(v&&!p.paid)logAct('marked PAID: '+p.company,'paid',id);if(v&&!DEAL.includes(p.stage))logAct('deal closed with '+p.company,'deal_closed',id);if(!v)logAct('saved deal: '+p.company,'deal',id);await load();pm(id,'v');toast('Saved','Deal saved.')}
+async function sa(){const q=$('#aq').value.trim();if(!q)return $('#ar').innerHTML='';const{data,error}=await sb.rpc('search_prospects',{q});if(error)return toast('Error',error.message);
+$('#ar').innerHTML=(data||[]).map(p=>{const d=p.deal||{};return`<div class="card" style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><h3>${esc(p.company)}</h3><span class="tag o">Handled by ${esc(p.owner_name||'—')}${p.owner==S.u.id?' (you)':''}</span></div>
+<div style="margin-bottom:10px"><span class="tag o">${esc(p.stage||'No stage')}</span> <span class="tag">${esc(p.call_status||'No call status')}</span> <span class="tag ${p.paid?'p':'u'}">${p.paid?'Paid':'Unpaid'}</span> <span class="tag ${d.invoice_no?'p':'u'}">${d.invoice_no?esc(d.doc_type||'Invoice')+' '+esc(d.invoice_no)+' generated':'Quotation not generated'}</span></div>
+<div class="f2"><div>Client: <b>${esc(p.client_name)}</b></div><div>Mobile: ${esc(p.mobile)}</div><div>Email: ${esc(p.email)}</div><div>Location: ${esc(p.location)}</div><div>Website: ${esc(p.website)}</div><div>Needs: ${esc((p.requirements||[]).join(', '))}</div><div>Meeting: ${fd(p.meeting_date)}</div><div>Follow-up: ${fd(p.followup_date)}</div></div>${d.details?`<p><b>Deal:</b> ${esc(d.details)}</p>`:''}${p.note?`<p><b>Note:</b> ${esc(p.note)}</p>`:''}</div>`}).join('')||'<div class="empty card">No company found with that name.</div>'}
+function all(){$('#main').innerHTML=`<h1>All Companies</h1><p style="color:var(--m);margin-top:-10px">Search any company added by the team to see who handles it, its status and whether a quotation exists.</p><div class="bar"><input id="aq" placeholder="Type a company name…" oninput="clearTimeout(window.tm);window.tm=setTimeout(sa,300)"></div><div id="ar"></div>`}
+// ---- team (admin) ----
+async function team(){const{data}=await sb.from('profiles').select('*').order('name');const E=data||[],nm=id=>E.find(x=>x.id==id)?.name||'—';
+$('#main').innerHTML=`<h1>Team</h1><div style="overflow:auto"><table><tr><th></th><th>Name</th><th>Emp ID</th><th>Email</th><th>Reports to</th><th>Prospects</th><th>Paid</th></tr>${E.map(e=>{const k=S.ALL.filter(p=>p.owner==e.id);return`<tr><td>${av(e,32)}</td><td><b>${esc(e.name)}</b><br><small>${esc(e.designation)}</small></td><td>${esc(e.emp_id)}</td><td>${esc(e.email)}</td><td>${esc(nm(e.manager_id))}</td><td>${k.length}</td><td>${k.filter(p=>p.paid).length}</td></tr>`}).join('')}</table></div>`}
+// ---- profile ----
+async function me(){const{data}=await sb.rpc('list_managers'),M=(data||[]).filter(m=>m.id!=S.u.id),m=S.me;
+$('#main').innerHTML=`<h1>Profile & Settings</h1><div class="card" style="max-width:640px"><div style="display:flex;gap:16px;align-items:center;margin-bottom:10px"><div id="pp">${av(m,84)}</div><div><label style="margin:0">Profile photo</label><input type="file" accept="image/*" onchange="pickPhoto(this)" style="padding:6px"></div></div>
+<form onsubmit="saveMe(event)"><div class="f2"><div><label>Full name</label><input name="name" required value="${esc(m.name)}"></div><div><label>Employee ID</label><input value="${esc(m.emp_id)}" readonly></div><div><label>Email</label><input value="${esc(m.email||S.u.email)}" readonly></div><div><label>Mobile</label><input name="phone" value="${esc(m.phone)}"></div>
+<div><label>Designation</label><input name="designation" value="${esc(m.designation)}"></div><div><label>Reporting manager</label><select name="manager_id"><option value="">Not assigned</option>${M.map(x=>`<option value="${x.id}" ${x.id==m.manager_id?'selected':''}>${esc(x.name)} (${esc(x.emp_id)})</option>`).join('')}</select></div></div><button class="btn" style="margin-top:16px">Save profile</button></form></div>`}
+function pickPhoto(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=c.height=160;const s=Math.min(i.width,i.height);c.getContext('2d').drawImage(i,(i.width-s)/2,(i.height-s)/2,s,s,0,0,160,160);S.me.photo=c.toDataURL('image/jpeg',.8);$('#pp').innerHTML=av(S.me,84)};i.src=r.result};r.readAsDataURL(f)}
+async function saveMe(e){e.preventDefault();const f=new FormData(e.target),m=S.me,row={id:S.u.id,name:f.get('name').trim(),phone:f.get('phone'),designation:f.get('designation'),manager_id:f.get('manager_id')||null,photo:m.photo||null};
+const r=await sb.from('profiles').upsert(row);if(r.error)return toast('Could not save',r.error.message);if(row.name!=m.name)await sb.from('prospects').update({owner_name:row.name}).eq('owner',S.u.id);Object.assign(S.me,row);S.name=row.name;whoR();toast('Saved','Profile updated.')}
+// ---- quotation / invoice ----
+function invUI(id){const p=S.P.find(x=>x.id==id),d=p.deal||{};INV={p,type:'Invoice',items:[{d:d.details?d.details.split('\n')[0].slice(0,80):(p.requirements||[]).join(' + ')||'Service',q:1,r:d.amount||0}],gst:'GST',rate:18,no:d.invoice_no||'EVX/'+new Date().getFullYear()+'/'+String(Date.now()).slice(-5),date:tl(new Date()).slice(0,10)};invR()}
+function invR(){const I=INV;modal(`<div class="top"><h3 style="margin:0">${I.type} for ${esc(I.p.company)}</h3><button class="btn o" onclick="pm('${I.p.id}','v')">Back</button></div>
+<div class="f2"><div><label>Document</label><select onchange="INV.type=this.value;INV.no=INV.no.replace(/^[A-Z]+/,this.value=='Quotation'?'QTN':'EVX');invR()"><option>Invoice</option><option ${I.type=='Quotation'?'selected':''}>Quotation</option></select></div><div><label>Number</label><input value="${esc(I.no)}" oninput="INV.no=this.value;tot()"></div>
+<div><label>Date</label><input type="date" value="${I.date}" oninput="INV.date=this.value;tot()"></div><div><label>Tax type</label><select onchange="INV.gst=this.value;invR()"><option ${I.gst=='GST'?'selected':''}>GST</option><option ${I.gst!='GST'?'selected':''}>Non-GST</option></select></div>${I.gst=='GST'?`<div><label>GST %</label><input type="number" value="${I.rate}" oninput="INV.rate=+this.value;tot()"></div>`:''}</div>
+<label>Services</label>${I.items.map((x,i)=>`<div style="display:grid;grid-template-columns:3fr 70px 120px 40px;gap:6px;margin-bottom:6px"><input value="${esc(x.d)}" placeholder="Service" oninput="INV.items[${i}].d=this.value;tot()"><input type="number" value="${x.q}" oninput="INV.items[${i}].q=+this.value;tot()"><input type="number" value="${x.r}" oninput="INV.items[${i}].r=+this.value;tot()"><button class="btn o" onclick="INV.items.splice(${i},1);invR()">×</button></div>`).join('')}
+<button class="btn o" onclick="INV.items.push({d:'',q:1,r:0});invR()">+ Add service</button><div style="display:flex;gap:10px;margin:16px 0;flex-wrap:wrap"><button class="btn" onclick="saveInv(true)">Save ${I.type.toLowerCase()}</button><button class="btn k" onclick="dlInv()">Download PDF</button></div><div id="pv"></div>`);tot()}
+const stamp=`<svg xmlns="http://www.w3.org/2000/svg" width="130" height="130" viewBox="0 0 130 130" style="transform:rotate(-12deg)"><defs><path id="c" d="M65,65 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0"/></defs><circle cx="65" cy="65" r="60" fill="none" stroke="#c1121f" stroke-width="3"/><circle cx="65" cy="65" r="54" fill="none" stroke="#c1121f" stroke-width="1"/><circle cx="65" cy="65" r="30" fill="none" stroke="#c1121f" stroke-width="1"/><text font-size="10.5" font-weight="700" fill="#c1121f" font-family="Arial"><textPath href="#c" startOffset="2%">EVONIX TECHNOLOGIES PVT LTD ★</textPath></text><text x="65" y="63" text-anchor="middle" font-size="9" font-weight="700" fill="#c1121f" font-family="Arial">AUTHORISED</text><text x="65" y="76" text-anchor="middle" font-size="9" font-weight="700" fill="#c1121f" font-family="Arial">SIGNATORY</text></svg>`;
+function tot(){const c=calc();$('#pv').innerHTML=invHTML(c)}
+function invHTML(c){const I=INV,p=I.p,T=I.type=='Invoice'&&I.gst=='GST'?'TAX INVOICE':I.type.toUpperCase();
+return`<div class="iv"><div class="ih"><div><h1>${esc(CO.name.split(' ')[0])} <b>${esc(CO.name.split(' ').slice(1).join(' '))}</b></h1><div>${esc(CO.tag)}</div></div><div class="ia">${esc(CO.addr)}<br>${esc(CO.gst)} · ${esc(CO.cin)}<br>${esc(CO.phone)} · ${esc(CO.email)} · ${esc(CO.web)}</div></div><div class="ib"></div><h2 style="letter-spacing:2px">${T}</h2>
+<div class="ic"><div><b>${I.type=='Quotation'?'Quotation for':'Billed to'}</b><br>${esc(p.client_name)}<br>${esc(p.company)}<br>${esc(p.location)}<br>${esc(p.mobile)}<br>${esc(p.email)}</div><div style="text-align:right">No: <b>${esc(I.no)}</b><br>Date: ${esc(I.date)}</div></div>
+<table><tr><th>#</th><th>Description</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Amount</th></tr>${I.items.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.d)}</td><td class="r">${x.q}</td><td class="r">${inr(x.r)}</td><td class="r">${inr(x.q*x.r)}</td></tr>`).join('')}</table>
+<table style="width:300px;margin-left:auto"><tr><td>Subtotal</td><td class="r">${inr(c.s)}</td></tr>${I.gst=='GST'?`<tr><td>GST @ ${I.rate}%</td><td class="r">${inr(c.g)}</td></tr>`:''}<tr><td><b>Total</b></td><td class="r"><b>${inr(c.t)}</b></td></tr></table>
+<p style="font-size:11px">${esc(CO.bank)}</p><div class="ft"><small>${I.type=='Quotation'?'Quotation valid for 15 days.':'Thank you for your business.'}<br>Computer generated document.</small><div style="text-align:center">${stamp}<br>For ${esc(CO.name)}</div></div></div>`}
+async function saveInv(msg){const I=INV,p=I.p,c=calc();const a=await sb.from('invoices').insert({prospect_id:p.id,number:I.no,data:{type:I.type,items:I.items,gst:I.gst,rate:I.rate,date:I.date}});
+const b=await sb.from('prospects').update({deal:{...(p.deal||{}),invoice_no:I.no,doc_type:I.type,invoice_total:c.t,invoiced_at:new Date().toISOString(),amount:p.deal?.amount||c.t}}).eq('id',p.id);
+if(a.error||b.error)return toast('Could not save',(a.error||b.error).message),false;logAct(`generated ${I.type.toLowerCase()} ${I.no} for ${p.company}`,'invoice',p.id);p.deal={...(p.deal||{}),invoice_no:I.no,doc_type:I.type,invoice_total:c.t};if(msg)toast('Saved',I.type+' saved to '+p.company);return true}
+async function dlInv(){if(!window.html2pdf)return toast('PDF tool not loaded','Check your internet connection and retry.');if(!await saveInv())return;
+html2pdf().set({margin:8,filename:INV.no.replace(/[\/\\]/g,'-')+'.pdf',image:{type:'jpeg',quality:.98},html2canvas:{scale:2,useCORS:true},jsPDF:{unit:'mm',format:'a4'}}).from($('#pv .iv')).save().then(()=>toast('Downloaded',INV.no+'.pdf'))}
+const DEAL=['Deal done','Deal closed'],CAL={m:new Date(),d:new Date()};
+const ld=x=>{const d=new Date(x);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+async function daily(){const[a,u]=await Promise.all([sb.from('activity').select('*').order('created_at',{ascending:false}).limit(3000),sb.from('updates').select('*').order('created_at',{ascending:false}).limit(3000)]);
+S.AA=(a.data||[]).filter(x=>x.owner==S.u.id);S.UU=(u.data||[]).filter(x=>x.owner==S.u.id);dayR()}
+const calMove=n=>{CAL.m=new Date(CAL.m.getFullYear(),CAL.m.getMonth()+n,1);dayR()},pickDay=k=>{const[y,m,d]=k.split('-');CAL.d=new Date(y,m-1,d);dayR()};
+function dayR(){const Y=CAL.m.getFullYear(),M=CAL.m.getMonth(),n=new Date(Y,M+1,0).getDate(),off=new Date(Y,M,1).getDay(),sel=ld(CAL.d),tod=ld(new Date()),tm=x=>new Date(x).toLocaleTimeString('en-IN',{timeStyle:'short'});
+const has=new Set([...S.P.map(p=>ld(p.created_at)),...S.AA.map(a=>ld(a.created_at)),...S.UU.map(u=>ld(u.created_at))]);
+let cells='';for(let i=0;i<off;i++)cells+='<div class="cd x"></div>';
+for(let d=1;d<=n;d++){const k=`${Y}-${String(M+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;cells+=`<button class="cd ${k==sel?'on':''} ${k==tod?'td':''}" onclick="pickDay('${k}')">${d}${has.has(k)?'<i></i>':''}</button>`}
+const A=S.AA.filter(a=>ld(a.created_at)==sel),U=S.UU.filter(u=>ld(u.created_at)==sel),added=S.P.filter(p=>ld(p.created_at)==sel),cnt=k=>A.filter(a=>a.kind==k).length,sch=S.P.filter(p=>p.meeting_date&&ld(p.meeting_date)==sel).length;
+const ids=[...new Set([...A.map(a=>a.prospect_id),...U.map(u=>u.prospect_id)].filter(Boolean))],other=A.filter(a=>!a.prospect_id);
+const rowsU=ids.map(id=>{const p=S.P.find(x=>x.id==id);if(!p)return'';const it=[...A.filter(a=>a.prospect_id==id).map(a=>({t:a.created_at,x:a.text})),...U.filter(u=>u.prospect_id==id).map(u=>({t:u.created_at,x:'Note: '+u.text}))].sort((a,b)=>new Date(b.t)-new Date(a.t));
+return`<div class="card" style="margin-bottom:10px;cursor:pointer" onclick="pm('${id}')"><div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(p.company)}</b><span class="tag o">${esc(p.stage||'—')}</span></div><small>${esc(p.client_name)} · ${esc(p.mobile)}</small>${it.map(i=>`<div class="log">${esc(i.x)} <small>· ${tm(i.t)}</small></div>`).join('')}</div>`}).join('');
+$('#main').innerHTML=`<h1>Daily Activity</h1><div class="dw"><div class="card" style="width:360px;max-width:100%"><div class="top" style="margin-bottom:12px"><button class="btn o" onclick="calMove(-1)">‹</button><b>${CAL.m.toLocaleDateString('en-IN',{month:'long',year:'numeric'})}</b><button class="btn o" onclick="calMove(1)">›</button></div>
+<div class="cal">${['S','M','T','W','T','F','S'].map(x=>`<b>${x}</b>`).join('')}${cells}</div><p style="font-size:12px;color:var(--m);margin-bottom:0">Dots mark days with activity.</p></div>
+<div style="flex:1;min-width:300px"><h3>${new Date(CAL.d).toLocaleDateString('en-IN',{dateStyle:'full'})}</h3><div class="mini"><div class="card stat red"><div class="n">${added.length}</div><small style="color:#ffd9dc">Prospects added</small></div><div class="card"><div class="n">${cnt('call_done')}</div><small>Calls done</small></div><div class="card"><div class="n">${cnt('meeting_done')}</div><small>Meetings done</small></div><div class="card"><div class="n">${cnt('deal_closed')}</div><small>Deals closed</small></div><div class="card"><div class="n">${U.length}</div><small>Notes added</small></div><div class="card"><div class="n">${sch}</div><small>Meetings scheduled</small></div></div></div></div>
+<h3 style="margin-top:22px">Prospects added on this day</h3>${added.length?`<div style="overflow:auto"><table><tr><th>Client</th><th>Company</th><th>Mobile</th><th>Call</th><th>Stage</th><th>Needs</th></tr>${added.map(p=>`<tr class="row" onclick="pm('${p.id}')"><td><b>${esc(p.client_name)}</b></td><td>${esc(p.company)}</td><td>${esc(p.mobile)}</td><td><span class="tag">${esc(p.call_status||'—')}</span></td><td><span class="tag o">${esc(p.stage||'—')}</span></td><td>${esc((p.requirements||[]).join(', '))}</td></tr>`).join('')}</table></div>`:'<div class="empty card">No prospects added on this date.</div>'}
+<h3 style="margin-top:22px">Prospects updated on this day</h3>${rowsU||'<div class="empty card">No updates recorded on this date.</div>'}${other.length?`<h3 style="margin-top:22px">Other activity</h3>${other.map(a=>`<div class="log">${esc(a.text)} <small>· ${tm(a.created_at)}</small></div>`).join('')}`:''}`}
+</script></body></html>
